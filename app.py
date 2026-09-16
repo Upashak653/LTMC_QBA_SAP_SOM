@@ -751,7 +751,7 @@ def generate_scoped_combined_xml(df_01, df_15, scope, depr_key="ZSLM", fiscal_ye
             disp_asset = display_asset_number(asset_key, src_row, legacy_col)
             pv_rows.append([
                 comp, disp_asset, sub_num, area, fiscal_year, "",
-                negate_num(src_row.iloc[pod]) if pod is not None else "",
+                format_2dp(negate_num(src_row.iloc[pod])) if pod is not None else "",
                 "", "", "", "", "", currency, depr_posted_until,
             ])
     write_sheet(buf, "Posted Values", pv_headers, pv_rows)
@@ -1874,7 +1874,7 @@ if uploaded_file:
                             pod = posted_ord_dep_01 if area == "01" else posted_ord_dep_15
                             row_vals = [
                                 comp, asset_key, sub, area, fy_step6_input, "",
-                                negate_num(src_row.iloc[pod]) if pod is not None else "",
+                                format_2dp(negate_num(src_row.iloc[pod])) if pod is not None else "",
                                 "", "", "", "", "",
                                 currency_step6_input, depr_posted_until_input,
                             ]
@@ -2270,7 +2270,7 @@ if uploaded_file:
                         pod = posted_ord_dep_01 if area == "01" else posted_ord_dep_15
                         pv_rows.append([
                             comp, asset_key, sub, area, fy_step6_input, "",
-                            negate_num(src_row.iloc[pod]) if pod is not None else "",
+                            format_2dp(negate_num(src_row.iloc[pod])) if pod is not None else "",
                             "", "", "", "", "", currency_step6_input, depr_posted_until_input,
                         ])
                 write_sheet("Posted Values", pv_headers2, pv_rows)
